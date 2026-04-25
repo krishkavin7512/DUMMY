@@ -4,6 +4,7 @@ from snake import Snake
 from food import Food
 from score import Score
 from renderer import Renderer
+from particle import ParticleSystem
 
 
 def new_game():
@@ -22,6 +23,7 @@ def main():
     renderer = Renderer(screen)
 
     snake, food, score = new_game()
+    particles = ParticleSystem()
     running = True
     started = False
     current_fps = FPS
@@ -51,6 +53,8 @@ def main():
         if snake.alive and started:
             snake.move()
             if snake.get_head() == food.position:
+                fx, fy = food.position
+                particles.emit(fx, fy, (220, 50, 50))
                 snake.grow()
                 score.add()
                 food.spawn(set(snake.body))
@@ -59,6 +63,7 @@ def main():
         renderer.draw_grid()
         renderer.draw_food(food)
         renderer.draw_snake(snake)
+        particles.update_and_draw(screen)
         renderer.draw_score(score)
 
         if not snake.alive:
