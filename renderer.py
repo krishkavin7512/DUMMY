@@ -30,8 +30,17 @@ class Renderer:
         pygame.draw.rect(self.screen, RED, rect, border_radius=6)
 
     def draw_score(self, score):
-        text = self.font_small.render(f"Score: {score.current}  High: {score.high}", True, WHITE)
+        text = self.font_small.render(f"Score: {score.current}  |  Best: {score.high}", True, WHITE)
         self.screen.blit(text, (8, 8))
+
+    def draw_start_screen(self):
+        overlay = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 200))
+        self.screen.blit(overlay, (0, 0))
+        title = self.font_large.render("SNAKE", True, GREEN)
+        sub = self.font_small.render("Press any arrow key to start", True, WHITE)
+        self.screen.blit(title, title.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 - 30)))
+        self.screen.blit(sub, sub.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 + 30)))
 
     def draw_game_over(self, score):
         overlay = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
