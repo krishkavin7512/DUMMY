@@ -23,6 +23,7 @@ def main():
 
     snake, food, score = new_game()
     running = True
+    started = False
     current_fps = FPS
 
     while running:
@@ -32,17 +33,22 @@ def main():
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_UP:
                     snake.set_direction(UP)
+                    started = True
                 elif event.key == pygame.K_DOWN:
                     snake.set_direction(DOWN)
+                    started = True
                 elif event.key == pygame.K_LEFT:
                     snake.set_direction(LEFT)
+                    started = True
                 elif event.key == pygame.K_RIGHT:
                     snake.set_direction(RIGHT)
+                    started = True
                 elif event.key == pygame.K_r and not snake.alive:
                     snake, food, score = new_game()
                     current_fps = FPS
+                    started = False
 
-        if snake.alive:
+        if snake.alive and started:
             snake.move()
             if snake.get_head() == food.position:
                 snake.grow()
@@ -57,6 +63,8 @@ def main():
 
         if not snake.alive:
             renderer.draw_game_over(score)
+        elif not started:
+            renderer.draw_start_screen()
 
         pygame.display.flip()
         clock.tick(current_fps)
