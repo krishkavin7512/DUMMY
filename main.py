@@ -1,5 +1,5 @@
 import pygame
-from constants import WINDOW_WIDTH, WINDOW_HEIGHT, FPS, UP, DOWN, LEFT, RIGHT
+from constants import WINDOW_WIDTH, WINDOW_HEIGHT, FPS, MAX_FPS, SPEED_INCREMENT, UP, DOWN, LEFT, RIGHT
 from snake import Snake
 from food import Food
 from score import Score
@@ -23,6 +23,7 @@ def main():
 
     snake, food, score = new_game()
     running = True
+    current_fps = FPS
 
     while running:
         for event in pygame.event.get():
@@ -39,6 +40,7 @@ def main():
                     snake.set_direction(RIGHT)
                 elif event.key == pygame.K_r and not snake.alive:
                     snake, food, score = new_game()
+                    current_fps = FPS
 
         if snake.alive:
             snake.move()
@@ -46,6 +48,7 @@ def main():
                 snake.grow()
                 score.add()
                 food.spawn(set(snake.body))
+                current_fps = min(current_fps + SPEED_INCREMENT, MAX_FPS)
 
         renderer.draw_grid()
         renderer.draw_food(food)
@@ -56,7 +59,7 @@ def main():
             renderer.draw_game_over(score)
 
         pygame.display.flip()
-        clock.tick(FPS)
+        clock.tick(current_fps)
 
     pygame.quit()
 
